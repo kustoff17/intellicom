@@ -1,0 +1,1367 @@
+/* ============ СБРОС ============ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============ ОБЩЕЕ: фон + липкий футер ============ */
+
+html {
+    min-height: 100vh;
+    overflow-y: scroll;         /* всегда показываем скроллбар */
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    /* background: linear-gradient(135deg, #ffffff 0%, #f2d5d5 100%); */
+    background:#f2d5d5;
+    display: flex;
+    flex-direction: column;
+}
+
+/* чтобы main растягивал страницу, а footer был внизу */
+main {
+    flex: 1 0 auto;
+}
+
+/* ============ HEADER ============ */
+
+header {
+    background: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 50px;
+    margin-right: 10px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+nav li {
+    margin-left: 25px;
+    display: flex;
+    align-items: center;
+}
+
+nav a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+/* остальные ссылки в меню — краснеют при наведении / активные */
+nav a:not(.btn-login):hover,
+nav a.active:not(.btn-login) {
+    color: #df3443;
+}
+
+/* Кнопка "Войти" — текст всегда белый */
+nav a.btn-login,
+nav a.btn-login:hover {
+    color: #fff;
+}
+
+/* Подчёркивание "Войти" при наведении */
+nav a.btn-login {
+    position: relative;
+}
+
+nav a.btn-login::after {
+    content: '';
+    position: absolute;
+    left: 12px;          /* можно подогнать по вкусу */
+    right: 12px;
+    bottom: -4px;        /* линия под кнопкой, на белом фоне хедера */
+    height: 2px;
+    border-radius: 999px;
+    background: #e63946; /* красная линия */
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+nav a.btn-login:hover::after {
+    opacity: 1;
+}
+
+
+.nav-cta {
+    margin-left: 25px;
+}
+
+.btn-login {
+    display: inline-block;
+    padding: 8px 16px;
+    background: #e63746;
+    color: #fff;
+    border-radius: 999px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    box-shadow: 0 3px 6px rgba(230,57,70,0.30);
+    border: 1px solid transparent;
+    transition: background .2s ease, box-shadow .2s ease, transform .05s ease;
+}
+
+.btn-login:hover {
+    background: #d62828;
+    box-shadow: 0 6px 12px rgba(230,57,70,0.40);
+    transform: translateY(-1px);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 6px rgba(230,57,70,0.30);
+}
+
+@media (max-width: 480px) {
+    .btn-login {
+        padding: 7px 14px;
+        font-weight: 600;
+    }
+}
+
+/* ============ ГЛАВНАЯ (.hero, .features) ============ */
+
+.hero {
+    text-align: center;
+    padding: 80px 20px 40px;
+}
+
+.hero h2 {
+    font-size: 2.5em;
+    color: #222;
+}
+
+.hero p {
+    margin-top: 15px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    background: #e63946;
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 6px rgba(230,57,70,0.3);
+}
+
+.btn:hover {
+    background: #d62828;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(230,57,70,0.4);
+}
+
+.features {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: 20px 10% 70px;
+    margin: 0;
+}
+
+.feature {
+    text-align: center;
+    width: 300px;
+    margin: 15px 15px 0;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+.feature:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.feature img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.feature h3 {
+    margin-top: 15px;
+    color: #222;
+}
+
+.feature p {
+    margin: 10px 0 24px;
+    flex: 1;
+}
+
+.feature a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+/* ============ СЕКЦИИ .products (оборудование / корзина) ============ */
+
+/* общие стили для секций с классом products */
+.products {
+    text-align: center;
+    padding: 40px 20px 20px;
+    background: transparent; /* фон берём у body */
+}
+
+/* на странице товаров делаем отступ чуть больше сверху */
+.page-products .products {
+    padding-top: 60px;
+}
+
+.products h2 {
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 40px;
+}
+
+/* ============ СТРАНИЦА "ОБОРУДОВАНИЕ" ============ */
+
+/* сетка товаров в категории */
+/* Сетка товаров по умолчанию */
+/* Сетка товаров по умолчанию */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px 24px;
+    max-width: 1300px;
+    margin: 20px auto 0;
+    justify-items: center;   /* центр в "нормальном" режиме */
+}
+
+/* Плотный режим после движения ползунка цены:
+   фиксированная ширина карточек и прижатие к левому краю */
+/* Плотный режим после движения ползунка цены:
+   фиксированная ширина карточек и прижатие к левому краю */
+.products-tight .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 260px));
+    justify-items: flex-start;
+    justify-content: flex-start;
+    column-gap: 24px;
+    row-gap: 20px;
+}
+
+
+/* когда включён фильтр по цене — карточки прижаты к левому краю */
+body.page-products.products-filtered .product-grid {
+    justify-items: start;
+    justify-content: flex-start;
+}
+
+
+
+/* сама карточка поменьше и фиксированной ширины */
+.product-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    padding: 16px;
+    transition: all 0.3s ease;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    max-width: 260px;           /* ключевой момент */
+    width: 100%;
+}
+
+.product-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    background-color: #f4f4f4;
+}
+
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    background-color: #f4f4f4;
+}
+
+.product-card h3 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+
+.product-card p {
+    font-size: 0.9rem;
+}
+
+.price {
+    font-weight: bold;
+    color: #e63946;
+    margin: 10px 0;
+}
+
+/* лёгкий оверрайд для кнопки в карточке */
+.product-card .btn {
+    padding: 10px 20px;
+    border-radius: 6px;
+}
+
+.product-card .stock {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 8px;
+}
+
+/* обёртка для кнопок и панели количества */
+.card-actions {
+    margin-top: auto;      /* прижимаем блок к низу карточки */
+    text-align: center;    /* всё содержимое по центру */
+}
+
+/* панель количества + кнопка "В корзину" колонкой и по центру */
+.qty-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+/* строка с - [число] + */
+.qty-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.qty-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    background: #f6f6f6;
+    cursor: pointer;
+
+    /* центрируем знак */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    font-size: 18px;
+    line-height: 1;
+}
+
+
+.qty-btn:hover {
+    background: #e9e9e9;
+}
+
+/* поле количества */
+.qty-input {
+    width: 60px;
+    text-align: center;
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    -moz-appearance: textfield; /* Firefox */
+}
+
+/* Chrome, Edge, Safari */
+.qty-input::-webkit-inner-spin-button,
+.qty-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* состояния видимости панели */
+.card-actions.is-closed .qty-panel { display: none; }
+.card-actions.is-closed .add-btn  { display: inline-block; }
+
+.card-actions.is-open .qty-panel  { display: flex; }
+.card-actions.is-open .add-btn    { display: none; }
+
+.card-actions.is-disabled .qty-panel { display: none; }
+.card-actions.is-disabled .add-btn   { display: inline-block; }
+
+.card-actions .btn {
+    font-size: 14px;
+    padding: 8px 18px;
+}
+
+/* ============ CONTACTS ============ */
+
+.contacts {
+    padding: 60px 15px;
+    background: transparent;
+}
+
+.contacts-card {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: #fbf5f5;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    padding: 40px 50px 45px;
+}
+
+.contacts h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+    color: #222;
+}
+
+.contacts-subtitle {
+    text-align: center;
+    color: #6f6767;
+    font-size: 0.98rem;
+}
+
+.contacts-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    margin-top: 35px;
+}
+
+.contacts-info {
+    flex: 1;
+    text-align: left;
+    margin-top: 65px;
+}
+
+.contacts-info h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.contacts-info p {
+    margin-bottom: 6px;
+}
+
+.contacts-info strong {
+    display: inline-block;
+    min-width: 90px;
+}
+
+.slogan {
+    font-style: italic;
+    color: #e63946;
+    margin-top: 18px;
+}
+
+.contacts-map {
+    flex: 1.1;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+    margin-top: 1px;
+}
+
+.contacts-map iframe {
+    width: 100%;
+    height: 320px;
+    border: 0;
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .contacts-card {
+        padding: 25px 20px 30px;
+    }
+
+    .contacts-layout {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .contacts-map {
+        min-height: 260px;
+    }
+}
+
+/* ============ ORDER PAGE ============ */
+
+.order-page {
+    text-align: center;
+    padding: 40px 0;
+    background: transparent;
+}
+
+.order-form {
+    max-width: 500px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: left;
+}
+
+.order-form label {
+    font-weight: bold;
+    color: #333;
+}
+
+.order-form input,
+.order-form select,
+.order-form textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.order-form input:focus,
+.order-form textarea:focus,
+.order-form select:focus {
+    border-color: #e63946;
+    outline: none;
+    box-shadow: 0  0 5px rgba(230,57,70,0.3);
+}
+
+.order-form .btn {
+    align-self: center;
+    margin-top: 10px;
+}
+
+/* ============ INFO PAGE ============ */
+
+.info-page {
+    max-width: 900px;
+    margin: 0 auto;
+    margin-bottom: 20px;
+    padding: 50px 20px;
+    background:#fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.info-page h2 {
+    text-align: center;
+    color: #222;
+    font-size: 2.2em;
+    margin-bottom: 20px;
+}
+
+.text-block p {
+    text-align: justify;
+    margin-bottom: 15px;
+    line-height: 1.7;
+    font-size: 1.05em;
+}
+
+.text-block h3 {
+    color: #e63946;
+    margin: 30px 0 15px;
+    font-size: 1.4em;
+    text-align: center;
+}
+
+/* VIDEO */
+.video-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.video-container video {
+  width: 100%;
+  max-width: 600px;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  display: block;
+  margin: 0 auto;
+}
+
+/* ============ FOOTER ============ */
+
+footer {
+    text-align: center;
+    background: #222;
+    color: #fff;
+    padding: 15px 0;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+/* ============ ПРОЧЕЕ ============ */
+
+nav a.active {
+    color: #e63946;
+    position: relative;
+}
+
+nav a.active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 2px;
+    border-radius: 999px;
+    background: #e63946;
+}
+
+.auth-switch {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.auth-switch a {
+    color: #e63946;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+.user-mini {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: #f5f5f5;
+    border-radius: 999px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.user-mini__avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    background: #e63946;
+    color: #fff;
+}
+
+.user-mini__name {
+    white-space: nowrap;
+}
+
+.user-mini:hover {
+    background: #ececec;
+}
+
+/* на странице с оборудованием скрываем футер, пока идёт загрузка товаров */
+.page-products.loading footer {
+    visibility: hidden;
+}
+
+/* ====== СОРТИРОВКА НА СТРАНИЦЕ ТОВАРОВ ====== */
+
+.sort-bar {
+    max-width: 1300px;
+    margin: 0 auto 25px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.03);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.sort-label {
+    white-space: nowrap;
+}
+
+.sort-select {
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid #d0d0d0;
+    background: #fff;
+    font-size: 0.95rem;
+    cursor: pointer;
+
+    /* центрируем текст в селекте */
+    text-align: center;           /* Firefox */
+    text-align-last: center;      /* Chrome / Edge / Opera */
+    -moz-text-align-last: center; /* старый Firefox */
+}
+
+/* ====== БЛОКИ КАТЕГОРИЙ НА product.html ====== */
+
+.category-block {
+    margin: 0 auto 40px;
+    max-width: 1300px;
+    text-align: left;
+}
+
+.category-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 22px 0 22px;
+    color: #444;
+}
+
+/* --- Центровка текста внутри карточек товара --- */
+.product-card h3,
+.product-card p,
+.product-card .price,
+.product-card .stock {
+    text-align: center;
+}
+
+/* --- Чуть больше отступ под заголовком категории --- */
+/* ====== СОРТИРОВКА И ФИЛЬТР ЦЕНЫ НА product.html ====== */
+
+.sort-bar {
+    max-width: 1300px;
+    margin: 0 auto 25px;
+    padding: 12px 18px;
+    border-radius: 18px;
+    background: rgba(0,0,0,0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sort-bar-top {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.sort-label {
+    white-space: nowrap;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.sort-select {
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid #d0d0d0;
+    background: #fff;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+/* блок фильтра цены */
+.price-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+}
+
+.price-range-label {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.price-sliders {
+    flex: 1 1 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* сами ползунки */
+.price-range {
+    width: 100%;
+}
+
+/* заголовок категории – чуть больший отступ вниз */
+.category-title {
+    margin: 22px 0 26px;
+}
+
+/* текст в карточках по центру (ты уже делал, дублирую на всякий случай) */
+.product-card h3,
+.product-card p,
+.product-card .price,
+.product-card .stock {
+    text-align: center;
+}
+
+/* на узких экранах выравниваем всё в столбик */
+@media (max-width: 600px) {
+    .sort-bar-top {
+        justify-content: space-between;
+        width: 100%;
+    }
+    .price-filter {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .price-sliders {
+        width: 100%;
+    }
+}
+/* ====== СОРТИРОВКА И ФИЛЬТР ЦЕНЫ НА product.html ====== */
+
+.sort-bar {
+    max-width: 1300px;
+    margin: 0 auto 25px;
+    padding: 12px 18px;
+    border-radius: 18px;
+    background: rgba(0,0,0,0.03);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sort-bar-top {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+.sort-label {
+    white-space: nowrap;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.sort-select {
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid #d0d0d0;
+    background: #fff;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+/* блок фильтра цены */
+.price-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+}
+
+.price-range-label {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.price-sliders {
+    flex: 1 1 260px;
+    display: flex;          /* ДВА ПОЛЗУНКА НА ОДНОЙ ЛИНИИ */
+    gap: 12px;
+}
+
+/* общий стиль ползунков */
+.price-range {
+    flex: 1 1 0;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 999px;
+    background: #e63946;    /* сама дорожка красная */
+    outline: none;
+}
+
+/* Chrome / Edge / Safari */
+.price-range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: #e63946;    /* красная линия */
+}
+
+.price-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -6px;       /* кружок по центру дорожки */
+    border-radius: 50%;
+    background: #e63946;    /* красный круг */
+    border: 2px solid #fff;
+    box-shadow: 0 0 4px rgba(0,0,0,0.25);
+    cursor: pointer;
+}
+
+/* Firefox */
+.price-range::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: #e63946;
+}
+
+.price-range::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #e63946;
+    border: 2px solid #fff;
+    box-shadow: 0 0 4px rgba(0,0,0,0.25);
+    cursor: pointer;
+}
+
+/* IE / старый Edge */
+.price-range::-ms-track {
+    height: 6px;
+    border-radius: 999px;
+    background: transparent;
+    border-color: transparent;
+    color: transparent;
+}
+.price-range::-ms-fill-lower,
+.price-range::-ms-fill-upper {
+    background: #e63946;
+    border-radius: 999px;
+}
+.price-range::-ms-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #e63946;
+    border: 2px solid #fff;
+    box-shadow: 0 0 4px rgba(0,0,0,0.25);
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .sort-bar-top {
+        justify-content: space-between;
+        width: 100%;
+    }
+    .price-filter {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .price-sliders {
+        width: 100%;
+    }
+}
+
+/* ---- панель фильтров (как было) ---- */
+.filter-bar {
+    background: #f5eeee;
+    border-radius: 20px;
+    padding: 18px 30px 22px;
+    margin: 0 auto 30px;
+    max-width: 1200px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px 40px;
+}
+
+.filter-bar__sort {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-bar__sort span {
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* блок с ценой */
+.price-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.price-filter__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.price-filter__label {
+    font-weight: 500;
+}
+
+.price-filter__values {
+    font-size: 0.95rem;
+    color: #666;
+    white-space: nowrap;
+}
+
+/* --- СЛАЙДЕРЫ НА 1 ЛИНИИ --- */
+.price-filter__sliders {
+    position: relative;
+    height: 26px;           /* место под бегунки */
+    margin-top: 4px;
+}
+
+/* оба input лежат друг на друге */
+.price-filter__sliders input[type="range"] {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;              /* убираем стандартный отступ */
+    -webkit-appearance: none;
+    background: transparent;
+}
+
+/* общие стили дорожки */
+.price-filter__sliders input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: #f3a4aa;
+}
+.price-filter__sliders input[type="range"]::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: #f3a4aa;
+}
+
+/* красные бегунки */
+.price-filter__sliders input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #e63946;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #e63946;
+    cursor: pointer;
+}
+.price-filter__sliders input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #e63946;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #e63946;
+    cursor: pointer;
+}
+
+.price-filter__sliders {
+    position: relative;
+    height: 26px;
+    margin-top: 4px;
+}
+
+/* оба ползунка лежат друг на друге и сами рисуют красную линию */
+.price-filter__sliders input[type="range"] {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+
+    -webkit-appearance: none;
+    appearance: none;
+
+    height: 6px;                 /* толщина линии */
+    border-radius: 999px;
+    background: #f3a4aa;         /* КРАСНАЯ ЛИНИЯ */
+}
+
+/* чтобы браузер не перекрашивал трек */
+.price-filter__sliders input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: transparent;
+}
+.price-filter__sliders input[type="range"]::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: transparent;
+}
+
+/* красные кружочки */
+.price-filter__sliders input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #e63946;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #e63946;
+    cursor: pointer;
+}
+.price-filter__sliders input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #e63946;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #e63946;
+    cursor: pointer;
+}
+
+/* === ФИНАЛЬНЫЙ ВАРИАНТ СЛАЙДЕРА ЦЕНЫ === */
+
+/* сам блок "Цена" выровняем и чуть пригладим */
+.price-filter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.price-range-label {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* контейнер для ДВУХ ползунков на одной линии */
+.price-filter__sliders {
+    position: relative;
+    width: 320px;      /* длина полоски, можешь подправить */
+    max-width: 100%;
+    height: 28px;      /* место под бегунки */
+    margin-top: 4px;
+}
+
+/* оба input лежат друг на друге */
+.price-filter__sliders input[type="range"] {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+
+    -webkit-appearance: none;
+    appearance: none;
+
+    background: transparent;  /* сам input прозрачный, рисуем трек в псевдоэлементе */
+}
+
+/* === ДВА БЕГУНКА НА ОДНОЙ ЛИНИИ, БЕЗ СЪЕЗЖАНИЙ === */
+.price-filter__sliders {
+    position: relative;
+    height: 32px;        /* высота области под бегунки */
+    margin-top: 8px;
+}
+
+/* сама розовая линия под бегунками */
+.price-filter__track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 8px;
+    border-radius: 999px;
+    background: #e63946;      /* тот же цвет, что и бегунки */
+}
+
+
+/* оба range лежат поверх линии и сами линию НЕ рисуют */
+.price-filter__sliders input[type="range"] {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    margin: 0;
+
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+}
+
+/* трек делаем нулевой, чтобы он не смещал thumb */
+.price-filter__sliders input[type="range"]::-webkit-slider-runnable-track {
+    height: 0;
+    background: transparent;
+}
+.price-filter__sliders input[type="range"]::-moz-range-track {
+    height: 0;
+    background: transparent;
+}
+
+.price-filter__sliders input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #e63946;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #e63946;
+    cursor: pointer;
+
+    /* ЧУТЬ ОПУСКАЕМ ВНИЗ, ЧТОБЫ СИДЕЛ ПРЯМО НА ЛИНИИ */
+    margin-top: 4px;
+}
+
+.price-filter__sliders input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #e63946;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #e63946;
+    cursor: pointer;
+
+    /* для Firefox тоже немного опускаем */
+    margin-top: 4px;
+}
+
+/* контейнер под оба ползунка */
+.price-filter__sliders {
+    position: relative;
+    height: 26px;
+    margin-top: 6px;
+}
+
+/* бледная линия на всю ширину */
+.price-filter__track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 6px;
+    border-radius: 999px;
+    background: #f8c2c7;          /* бледно-розовый фон */
+}
+
+/* алый участок между бегунками */
+.price-filter__fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;                      /* JS будет менять left/right */
+    right: 0;
+    border-radius: 999px;
+    background: #e63946;          /* алый, как сами бегунки */
+}
+
+/* оба range лежат поверх трека */
+.price-filter__sliders input[type="range"] {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;      /* трек рисует .price-filter__track */
+}
+
+/* трек у самого range делаем прозрачным (чтобы не перебивал наш фон) */
+.price-filter__sliders input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: transparent;
+}
+.price-filter__sliders input[type="range"]::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: transparent;
+}
+
+/* бегунки — алые кружочки; чуть опускаем их, чтобы сидели на линии */
+.price-filter__sliders input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #e63946;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #e63946;
+    cursor: pointer;
+    margin-top: -5px;              /* ↓ подстройка: сидит на линии */
+}
+.price-filter__sliders input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #e63946;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 2px #e63946;
+    cursor: pointer;
+    margin-top: 0px;              /* для Firefox то же самое */
+}
+/* Сообщение об ошибке на странице входа */
+.auth-error {
+    color: #e63946;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    text-align: center;
+}
+.auth-info {
+  max-width: 500px;
+  margin: 10px auto 0;
+  text-align: center;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.auth-error {
+  max-width: 500px;
+  margin: 10px auto 0;
+  text-align: center;
+  color: #e63946;
+  font-size: 0.95rem;
+  white-space: pre-line;
+}
+

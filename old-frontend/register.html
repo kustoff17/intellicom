@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content ="width=device-width, initial-scale=1.0">
+  <title>Регистрация — Интелликом</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">
+    <img src="images/logo.png" alt="Логотип">
+    <h1>Интелликом</h1>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="product.html">Оборудование</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+      <li><a href="cart.html">Корзина</a></li>
+      <li class="nav-cta">
+        <a class="btn-login" href="order.html">Войти</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main class="order-page">
+  <h2>Регистрация</h2>
+
+  <p id="registerError" class="auth-error" style="display:none;"></p>
+
+  <form class="order-form register-form" action="#" method="post">
+    <label>ФИО:</label>
+    <input type="text" name="name" placeholder="Введите ваше имя и фамилию" required>
+
+    <label>Телефон:</label>
+    <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required>
+
+    <label>Email:</label>
+    <input type="email" name="email" placeholder="example@mail.ru" required>
+
+    <button type="submit" class="btn">Зарегистрироваться</button>
+
+    <p class="auth-switch">
+      Уже есть аккаунт?
+      <a href="order.html">Войти</a>
+    </p>
+  </form>
+
+  <script src="config.js"></script>
+  <script>
+    const API_BASE       = window.API_BASE;
+    const LS_TOKEN       = 'auth_token';
+    const LS_USER        = 'auth_user';
+    const LS_AFTER_LOGIN = 'after_login_redirect';
+
+    const errorBox = document.getElementById('registerError');
+
+    document.querySelector('.register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.currentTarget;
+
+      const full_name = f.elements['name'].value.trim();
+      const phone     = f.elements['phone'].value.trim();
+      const email     = f.elements['email'].value.trim();
+
+      if (errorBox) {
+        errorBox.style.display = 'none';
+        errorBox.textContent   = '';
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ full_name, phone, email })
+        });
+
+        if (res.status === 409) {
+          if (errorBox) {
+            errorBox.textContent =
+              'Пользователь с таким email уже зарегистрирован.\n' +
+              'Войдите в личный кабинет.';
+            errorBox.style.display = 'block';
+          }
+          return;
+        }
+
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+          if (errorBox) {
+            errorBox.textContent = 'Ошибка регистрации. Попробуйте позже.';
+            errorBox.style.display = 'block';
+          }
+          return;
+        }
+
+        localStorage.setItem(LS_TOKEN, data.token);
+        localStorage.setItem(LS_USER, JSON.stringify(data.user));
+
+        const back = localStorage.getItem(LS_AFTER_LOGIN);
+        if (back) {
+          localStorage.removeItem(LS_AFTER_LOGIN);
+          window.location.href = back;
+        } else {
+          window.location.href = 'account.html';
+        }
+
+      } catch (err) {
+        console.error(err);
+        if (errorBox) {
+          errorBox.textContent = 'Сервер недоступен. Попробуйте позже.';
+          errorBox.style.display = 'block';
+        }
+      }
+    });
+  </script>
+</main>
+
+<footer>
+  <p>© 2025 Интелликом — системы безопасности. Все права защищены.</p>
+</footer>
+
+<script src="nav_active.js"></script>
+<script src="auth_ui.js"></script>
+</body>
+</html>

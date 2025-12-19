@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Корзина — Интелликом</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="cart.css" />
+</head>
+<body class="page-cart">
+<header>
+  <div class="logo">
+    <img src="images/logo.png" alt="Интелликом">
+    <h1>Интелликом</h1>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="product.html">Оборудование</a></li>
+      <li><a href="contacts.html">Контакты</a></li>
+      <li><a href="cart.html">Корзина</a></li>
+      <li class="nav-cta">
+        <a class="btn-login" href="order.html">Войти</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main class="cart-page">
+  <section class="products cart-hero">
+    <h2>Корзина</h2>
+    <p class="subtitle">Проверьте состав заказа и оформите заявку.</p>
+  </section>
+
+  <div id="cartMessage" class="cart-message" aria-live="polite"></div>
+
+  <section class="cart" id="cartSection">
+    <div class="cart-left">
+      <div class="cart-items" id="cartItems" aria-live="polite"></div>
+
+      <section class="empty" id="emptyState">
+        <div class="empty-card">
+          <h2>Корзина пуста</h2>
+          <p>Перейдите в раздел «Оборудование» и добавьте товары.</p>
+          <a class="btn" href="product.html">К оборудованию</a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="cart-summary" id="cartSummary" aria-label="Итоги заказа">
+      <div class="summary-line">
+        <span>Позиций</span>
+        <strong id="summaryCount">0</strong>
+      </div>
+      <div class="summary-line">
+        <span>Итого</span>
+        <strong id="summaryTotal">0 ₽</strong>
+      </div>
+
+      <button type="button" class="btn" id="checkoutBtn" disabled>Оформить заказ</button>
+      <button type="button" class="btn" id="clearBtn" disabled>Очистить корзину</button>
+
+      <p class="hint">Нажмите «Оформить заказ» — мы свяжемся для подтверждения.</p>
+    </aside>
+  </section>
+</main>
+
+<footer>
+  © Интелликом. Технологии, охраняющие ваше спокойствие.
+</footer>
+
+<script src="nav_active.js"></script>
+<script src="config.js"></script>
+<script src="shop.js"></script>
+<script src="auth_ui.js"></script>
+</body>
+</html>

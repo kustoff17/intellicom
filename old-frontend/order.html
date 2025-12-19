@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content ="width=device-width, initial-scale=1.0">
+    <title>Вход — Интелликом</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="logo">
+        <img src="images/logo.png" alt="Логотип">
+        <h1>Интелликом</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="product.html">Оборудование</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+        <li><a href="cart.html">Корзина</a></li>
+        <li class="nav-cta">
+          <a class="btn-login" href="order.html">Войти</a>
+        </li>
+      </ul>
+    </nav>
+</header>
+
+<main class="order-page">
+    <h2>Вход</h2>
+
+    
+
+    <!-- сюда будет выводиться ошибка, если аккаунт не найден / сервер упал -->
+    <p id="loginError" class="auth-error" style="display:none;"></p>
+
+    <form class="order-form" action="#" method="post">
+        <label>ФИО:</label>
+        <input type="text" name="name" placeholder="Введите ваше имя и фамилию" required>
+
+        <label>Телефон:</label>
+        <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" placeholder="example@mail.ru" required>
+
+        <button type="submit" class="btn">Войти</button>
+
+        <p class="auth-switch">
+            Нет аккаунта?
+            <a href="register.html">Зарегистрироваться</a>
+        </p>
+    </form>
+
+    <script>
+        const API_BASE        = 'http://localhost:4000';
+        const LS_TOKEN        = 'auth_token';
+        const LS_USER         = 'auth_user';
+        const LS_AFTER_LOGIN  = 'after_login_redirect';
+
+        const errorBox = document.getElementById('loginError');
+
+        // Если уже вошёл – сразу отправляем в личный кабинет
+        if (localStorage.getItem(LS_TOKEN)) {
+          window.location.href = 'account.html';
+        }
+
+        document.querySelector('.order-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const f = e.currentTarget;
+          const full_name = f.elements['name'].value.trim();
+          const phone     = f.elements['phone'].value.trim();
+          const email     = f.elements['email'].value.trim();
+
+          // очищаем прошлую ошибку
+          if (errorBox) {
+            errorBox.style.display = 'none';
+            errorBox.textContent = '';
+          }
+
+          try {
+            const res  = await fetch(`${API_BASE}/api/auth/login`, {
+              method: 'POST',
+              headers: { 'Content-Type':'application/json' },
+              body: JSON.stringify({ full_name, phone, email })
+            });
+
+            // логика обработки ошибок по статусу
+            if (!res.ok) {
+              if (errorBox) {
+                if (res.status === 404) {
+                  errorBox.textContent = 'Аккаунт не найден. Необходимо зарегистрироваться.';
+                } else if (res.status === 400) {
+                  errorBox.textContent = 'Некорректные данные для входа.';
+                } else {
+                  errorBox.textContent = 'Ошибка входа. Попробуйте ещё раз.';
+                }
+                errorBox.style.display = 'block';
+              }
+              return;
+            }
+
+            const data = await res.json();
+
+            // успех: токен есть
+            if (data && data.token) {
+              localStorage.setItem(LS_TOKEN, data.token);
+              localStorage.setItem(LS_USER, JSON.stringify(data.user));
+
+              const back = localStorage.getItem(LS_AFTER_LOGIN);
+              if (back) {
+                localStorage.removeItem(LS_AFTER_LOGIN);
+                window.location.href = back;
+              } else {
+                window.location.href = 'account.html';
+              }
+            } else {
+              // нет токена => считаем, что логин не удался
+              if (errorBox) {
+                errorBox.textContent = 'Аккаунт не найден. Необходимо зарегистрироваться.';
+                errorBox.style.display = 'block';
+              }
+            }
+          } catch (err) {
+            console.error(err);
+            if (errorBox) {
+              errorBox.textContent = 'Сервер недоступен. Попробуйте позже.';
+              errorBox.style.display = 'block';
+            }
+          }
+        });
+    </script>
+</main>
+
+<footer>
+    <p>© 2025 Интелликом — системы безопасности. Все права защищены.</p>
+</footer>
+
+<script src="nav_active.js"></script>
+<script src="auth_ui.js"></script>
+</body>
+</html>

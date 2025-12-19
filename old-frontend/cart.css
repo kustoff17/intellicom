@@ -1,0 +1,517 @@
+/*************** CART — контент страницы корзины ***************/
+.cart-page {
+  padding: 0;
+  background:#f2d5d5;
+}
+
+/* Заголовок корзины */
+.cart-hero {
+  text-align: center;
+  padding: 40px 20px 20px; /* умеренный отступ */
+  background: transparent;
+}
+
+.cart-hero h2 {
+  font-size: 2em;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.cart-hero .subtitle {
+  color: #7b7b7b;
+  margin-bottom: 0;
+}
+
+/* Макет: слева список/пустая корзина, справа итоги */
+.cart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 65px;
+
+  max-width: 1200px;
+  margin: 20px auto 45px;
+  padding: 0 20px;
+}
+
+/* режим КОГДА КОРЗИНА ПУСТА: убираем правую колонку, делаем одну */
+.cart.is-empty {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Левый столбец */
+.cart-left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* список товаров как колонка, чтобы можно было центрировать */
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* если товар ОДИН — центрируем его по высоте */
+.cart-left.single-item .cart-items {
+  min-height: 260px;           /* регулируй по вкусу */
+  justify-content: center;
+}
+
+/* Карточка товара в корзине */
+.cart-item {
+  display: grid;
+  grid-template-columns: 100px 1fr auto auto 36px;
+  align-items: center;
+  gap: 16px;
+  background: #dfdfdf;
+  border-radius: 12px;
+  border: 1px solid #f3f3f3;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+}
+
+.thumb {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  background-color: #f4f4f4;
+}
+
+.info {
+  display: grid;
+  gap: 6px;
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #222;
+}
+
+.meta {
+  font-size: 13px;
+  color: #666;
+}
+
+.price {
+  font-weight: bold;
+  color: #e63946;
+}
+
+/* Количество */
+.qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #eee;
+  background: #ffffff;
+}
+
+.qty-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #eee;
+  background: #fafafa;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  font-size: 18px;
+  line-height: 1;
+}
+
+
+.qty-btn:hover {
+  background: #f0f0f0;
+}
+
+.qty-input {
+  width: 48px;
+  border: none;
+  outline: none;
+  text-align: center;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Сумма строки + удалить */
+.line-total {
+  min-width: 100px;
+  text-align: right;
+  font-weight: 700;
+  color: #222;
+}
+
+.remove {
+  border: none;
+  background: transparent;
+  color: #e63946;
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.remove:hover {
+  color: #d62828;
+}
+
+/* Колонка итогов */
+.cart-summary {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #f3f3f3;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  height: fit-content;
+  position: sticky;
+  top: 90px;
+  display: grid;
+  gap: 12px;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #9a9898;
+}
+
+.summary-line strong {
+  color: #222;
+}
+
+/* Подсказка под кнопками */
+.hint {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* Пустая корзина — карточка под заголовком, центр по горизонтали */
+.empty {
+  position: static;
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+  padding: 0 10px;
+}
+
+.empty-card {
+  text-align: center;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #f3f3f3;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  max-width: 400px;
+  width: 100%;
+}
+
+/* когда корзина пустая — растягиваем карточку по центру страницы */
+.cart.is-empty .cart-left {
+  align-items: center;
+}
+
+.cart.is-empty .empty {
+  margin-top: 70px;   /* было 30px */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.cart.is-empty .empty-card {
+  max-width: 600px;
+}
+
+/* Адаптив */
+@media (max-width: 1024px) {
+  .cart {
+    grid-template-columns: 1fr 300px;
+  }
+}
+
+@media (max-width: 900px) {
+  .cart {
+    grid-template-columns: 1fr;
+  }
+  .cart-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .cart-item {
+    grid-template-columns: 90px 1fr;
+    grid-template-areas:
+      "img title"
+      "img meta"
+      "img qty"
+      "img total"
+      "img remove";
+    row-gap: 8px;
+  }
+  .line-total {
+    text-align: left;
+  }
+}
+/* Макет корзины (по умолчанию: есть товары) */
+.cart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 30px;
+
+  max-width: 1200px;
+  margin: 24px auto 40px;
+  padding: 0 20px;
+}
+
+/* левая колонка */
+.cart-left {
+  position: relative;
+}
+
+/* по умолчанию блок "Корзина пуста" скрыт */
+.empty {
+  display: none;
+}
+
+/* ---------- РЕЖИМ: КОРЗИНА ПУСТА ---------- */
+.cart.is-empty {
+  /* одна широкая колонка по центру */
+  grid-template-columns: minmax(0, 800px);
+  justify-content: center;
+}
+
+.cart.is-empty .cart-items {
+  display: none;           /* нет товаров */
+}
+
+.cart.is-empty .cart-summary {
+  display: none;           /* прячем правую панель */
+}
+
+.cart.is-empty .empty {
+  display: flex;           /* показываем пустую корзину */
+  justify-content: center;
+  padding: 0 10px;
+  margin-top: 56px;        /* ЧУТЬ НИЖЕ под заголовком */
+}
+
+/* карточка сообщения */
+.empty-card {
+  text-align: center;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #f3f3f3;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  max-width: 460px;
+  width: 100%;
+}
+
+.empty-card h2 {
+  margin: 0 0 8px;
+  color: #222;
+}
+
+.empty-card p {
+  margin: 0 0 14px;
+  color: #666;
+}
+
+/*************** CART — контент страницы корзины ***************/
+
+/* Заголовок корзины */
+.cart-hero {
+  text-align: center;
+  padding: 40px 20px 20px;
+  background: transparent;
+}
+
+.cart-hero h2 {
+  font-size: 2em;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.cart-hero .subtitle {
+  color: #7b7b7b;
+  margin-bottom: 0;
+}
+
+/* ---------- ОСНОВНОЙ МАКЕТ (по умолчанию: есть товары) ---------- */
+.cart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 40px;                         /* чуть больше расстояние с плашкой */
+  max-width: 1200px;
+  margin: 24px auto 40px;
+  padding: 0 20px;
+}
+
+.cart-left {
+  position: relative;
+}
+
+/* по умолчанию блок "Корзина пуста" скрыт */
+.empty {
+  display: none;
+}
+
+/* ---------- РЕЖИМ: КОРЗИНА ПУСТА ---------- */
+.cart.is-empty {
+  grid-template-columns: minmax(0, 800px);
+  justify-content: center;
+}
+
+.cart.is-empty .cart-items {
+  display: none;
+}
+
+.cart.is-empty .cart-summary {
+  display: none;
+}
+
+.cart.is-empty .empty {
+  display: flex;
+  justify-content: center;
+  padding: 0 10px;
+  margin-top: 56px;                  /* чуть ниже заголовка */
+}
+
+.empty-card {
+  text-align: center;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #f3f3f3;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  max-width: 460px;
+  width: 100%;
+}
+
+.empty-card h2 {
+  margin: 0 0 8px;
+  color: #222;
+}
+
+.empty-card p {
+  margin: 0 0 14px;
+  color: #666;
+}
+
+/* ---------- РЕЖИМ: ОДИН ТОВАР В КОРЗИНЕ ---------- */
+.cart.has-one .cart-left {
+  padding-top: 60px;                 /* опускаем первую карточку вниз */
+}
+
+/* ---------- ПРАВАЯ ПАНЕЛЬ ИТОГОВ ---------- */
+.cart-summary {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #f3f3f3;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 16px 18px;
+  height: fit-content;
+  position: sticky;
+  top: 90px;
+  display: grid;
+  gap: 12px;
+  text-align: center;                /* ВСЁ по центру */
+}
+
+.summary-line {
+  display: flex;
+  justify-content: center;           /* надписи и цифры по центру */
+  gap: 6px;
+  font-size: 14px;
+  color: #9a9898;
+}
+
+.summary-line strong {
+  color: #222;
+}
+
+/* Подсказка под кнопками */
+.hint {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* Адаптив */
+@media (max-width: 1024px) {
+  .cart {
+    grid-template-columns: 1fr 300px;
+  }
+}
+
+@media (max-width: 900px) {
+  .cart {
+    grid-template-columns: 1fr;
+  }
+  .cart-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .cart-item {
+    grid-template-columns: 90px 1fr;
+    grid-template-areas:
+      "img title"
+      "img meta"
+      "img qty"
+      "img total"
+      "img remove";
+    row-gap: 8px;
+  }
+  .line-total {
+    text-align: left;
+  }
+}
+
+/* побольше расстояние между строками "Позиции" и "Итого" */
+.summary-line + .summary-line {
+  margin-top: 6px;   /* можешь поиграть значением 4–10px */
+}
+
+/* побольше отступ между кнопкой "Очистить корзину" и серой подсказкой */
+.hint {
+  color: #666;
+  font-size: 0.95rem;
+  margin-top: 10px;  /* добавили отступ сверху */
+}
+
+.cart-item .qty {
+  margin: 0 auto;
+}
+/* Сообщение об успехе / ошибке оформления заказа на странице корзины */
+.cart-message {
+  max-width: 1200px;
+  margin: 0 auto 12px;
+  text-align: center;
+  font-size: 0.95rem;
+  min-height: 1.2em;      /* чтобы место под текст было всегда */
+  color: #666;            /* нейтральный серый по умолчанию */
+}
+
+/* успех (зелёный) */
+.cart-message--success {
+  color: #2e7d32;         /* приятный зелёный */
+}
+
+/* ошибка (красный) */
+.cart-message--error {
+  color: #e63946;
+}
